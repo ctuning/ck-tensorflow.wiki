@@ -48,7 +48,7 @@ You can install CK-TensorFlow repository as following:
 $ ck pull repo:ck-tensorflow
 </pre>
 
-== Installing TensorFlow on your host via CK ==
+== Installing TensorFlow on your host (Linux, Windows) via CK ==
 
 You should now be ready to install the CPU version of CK-TensorFlow 
 (CK will automatically download and install Bazel and JDK if they are not already installed):
@@ -66,4 +66,51 @@ Finally, you can try to install the OpenCL version of TensorFlow
 (which requires ComputeCPP; unfortunately, at the time of this writing we were not able to run it):
 <pre>
 $ ck install package:lib-tensorflow-opencl
+</pre>
+
+== Preparing TensorFlow for Android devices ==
+
+* for ARM64-based platforms (should be connected to your host via adb):
+
+<pre>
+$ ck install package:lib-tensorflow-cpu-make --target_os=android21-arm64
+$ ck compile program:tensorflow-classification-cpu --target_os=android21-arm64
+$ ck run program:tensorflow-classification-cpu --target_os=android21-arm64
+</pre>
+
+* for ARM32-based platforms:
+
+<pre>
+$ ck install package:lib-tensorflow-cpu-make --target_os=android21-arm-v7a
+$ ck compile program:tensorflow-classification-cpu --target_os=android21-arm-v7a --env.OPTFLAGS="-O2 -march=armv7-a -mfloat-abi=softfp -mfpu=neon"
+$ ck run program:tensorflow-classification-cpu --target_os=android21-arm-v7a
+</pre>
+
+Note, that you can build and run TensorFlow on older Android 4.2+ devices - 
+just substitute "android21-arm-v7a" with "android19-arm-v7a" above.
+
+Above method is used to prepare [https://github.com/ctuning/ck-crowd-scenarios CK-based crowd-scenarios]
+for our [https://play.google.com/store/apps/details?id=openscience.crowdsource.video.experiments Android app] 
+to crowdsource deep learning optimization!
+
+= Troubleshooting =
+
+TensorFlow installation may occasionally fail due to failing to download
+some dependencies from GitHub. Restart package installation several times
+until Bazel downloads all necessary files.
+
+Sometimes, after installation, TensorFlow crashes with undefined "syntax".
+It is usually related to outdated default protobuf (you need version >=3.0.0a4).
+To fix this problem upgrade protobuf via
+
+<pre>
+ $ sudo pip install protobuf --upgrade
+  or
+ $ sudo pip3 install protobuf --upgrade
+</pre>
+
+It may also fail with the following message "can't combine user with prefix, exec_prefix/home, or install_(plat)base".
+The following fix may help:
+<pre>
+ $ sudo pip install --upgrade pip"
 </pre>
