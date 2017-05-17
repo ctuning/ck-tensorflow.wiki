@@ -93,6 +93,20 @@ Above method is used to prepare [https://github.com/ctuning/ck-crowd-scenarios C
 for our [https://play.google.com/store/apps/details?id=openscience.crowdsource.video.experiments Android app] 
 to crowdsource deep learning optimization!
 
+== Preparing TensorFlow via CK for constrained devices (Raspberry Pi, odroid) ==
+
+You can install tensorflow for devices with constrained resources using Makefile via CK as following:
+
+<pre>
+$ ck install package:lib-tensorflow-cpu-make --env.OPTFLAGS="-O2"
+</pre>
+
+You can then compile and run C++ classification example as following:
+<pre>
+$ ck compile program:tensorflow-classification-cpu
+$ ck run program:tensorflow-classification-cpu
+</pre>
+
 = Troubleshooting =
 
 TensorFlow installation may occasionally fail due to failing to download
