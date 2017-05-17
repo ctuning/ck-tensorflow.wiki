@@ -2,9 +2,7 @@ Here we describe how to customize builds of TensorFlow via [https://github.com/c
 
 == Building from sources ==
 
-=== Ubuntu ===
-
-Prerequisites:
+=== Prerequisites: Ubuntu ===
 
 * Python 2.x:
 <pre>
@@ -28,20 +26,20 @@ $ sudo pip3 install ck
 $ sudo apt install openjdk-8-jdk-headless
 ```
 
-**NB:** Installation fails with `openjdk-9-jdk-headless` (cf. [this](https://github.com/bazelbuild/bazel/issues/1456)).
+**NB:** Installation fails with `openjdk-9-jdk-headless` (cf. [https://github.com/bazelbuild/bazel/issues/1456 this].
 
 *  CUDA, cuDNN (GPU version only)
 
 If you want to use the GPU, please install CUDA toolkit >= v7.0 and cuDNN >= v2.
 If you want to use the GPU and pip, please install CUDA toolkit >= v8.0 and cuDNN >= v5.
 
-- Check if you have a [CUDA-enabled GPU](https://developer.nvidia.com/cuda-gpus).
+- Check if you have a [https://developer.nvidia.com/cuda-gpus CUDA-enabled GPU].
 
-- [Download and install CUDA](https://developer.nvidia.com/cuda-downloads).
+- [https://developer.nvidia.com/cuda-downloads Download and install CUDA].
 
-- [Download and install cuDNN](https://developer.nvidia.com/rdp/cudnn-download) (requires registration).
+- [https://developer.nvidia.com/rdp/cudnn-download Download and install cuDNN] (requires registration).
 
-- [More detailed instructions](https://www.tensorflow.org/versions/r0.10/get_started/os_setup.html#optional-install-cuda-gpus-on-linux).
+- [https://www.tensorflow.org/versions/r0.10/get_started/os_setup.html#optional-install-cuda-gpus-on-linux More detailed instructions].
 
 == Preparing CK-TensorFlow repo (any OS) ==
 
