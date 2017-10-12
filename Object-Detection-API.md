@@ -61,3 +61,25 @@ ck show env
 With this command receive a list of all installed packages on your machine, find necessary model ENV uid  (first column). Then find env.sh file. `ck find repo:local` gives you folder where all env files are stored. Proceed there and then run `cat env/{env_uid}/env.sh`. `$CK_ENV_MODEL_TENSORFLOW_API_MODE + CK_ENV_MODEL_TENSORFLOW_API_PIPELINE_NAME$` gives you full path to configuration file of your model.
 
 About structure and usage of config file you may read in [official guides](https://github.com/tensorflow/models/tree/master/research/object_detection/g3doc)
+
+### Create custom model
+
+With existing ck packages you may create your own one with one of three datasets:
+
+* [The Oxford-IIIT Pet Dataset](http://www.robots.ox.ac.uk/~vgg/data/pets/)
+* [Pascal (VOC 1012)](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/)
+* [COCO dataset](http://cocodataset.org/)
+
+```
+ck add ck-tensorflow:package:tensorflowapimodel-{your_model_name}
+```
+
+In your configure file you should replace some strings to allow ck install it automatically: input_path and label_map_path. Please, look for examples below.
+
+For each model with one of 3 datasets in ck there are their own installation scripts in the following packages:
+
+* [Pets package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-pets) - tensorflowapimodel-faster-rcnn-resnet101-pets - 4aeaae6fba48cd8c
+* [VOC package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-voc) - tensorflowapimodel-faster-rcnn-resnet101-voc - 1dc07ee0f4742028
+* [COCO package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-coco) - tensorflowapimodel-faster-rcnn-resnet101-coco - 184e4abca6a3589e
+
+So you need to place your edited config file named: {PIPELINE_NAME}.template in according package folder from the list above, and setup your .cm/meta.json file properly: it must have use_scripts_from another entry and correct install_env keys. Follow examples: [1](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-coco/.cm/meta.json) [2](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-pets/.cm/meta.json) [3](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-inception-v2-pets/.cm/meta.json)
