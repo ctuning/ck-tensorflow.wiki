@@ -95,10 +95,16 @@ to crowdsource deep learning optimization!
 
 == Preparing TensorFlow via CK for constrained devices (Raspberry Pi, odroid) ==
 
-You can install tensorflow for devices with constrained resources using Makefile via CK as following:
+You can install tensorflow for devices with constrained resources using Makefile via CK as following (particularly if GCC fails with a memory corruption error):
 
 <pre>
 $ ck install package:lib-tensorflow-cpu-make --env.OPTFLAGS="-O2"
+</pre>
+
+or
+
+<pre>
+$ ck install package:lib-tensorflow-cpu-make --env.OPTFLAGS="-O1"
 </pre>
 
 You can then compile and run C++ classification example as following:
