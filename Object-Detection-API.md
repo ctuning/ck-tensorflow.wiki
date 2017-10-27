@@ -70,16 +70,29 @@ With existing ck packages you may create your own one with one of three datasets
 * [Pascal (VOC 1012)](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/)
 * [COCO dataset](http://cocodataset.org/)
 
+If you want to work with your favorite dataset, but the list above does not contain it, email to Vladislav Zaborovskiy(vladzab@yandex.ru or [mailto button](mailto:vladzab@yandex.ru)) 
+
+Add your own model with the following command:
+
 ```
 ck add ck-tensorflow:package:tensorflowapimodel-{your_model_name}
 ```
+Meta file must have correct install_env keys. Follow examples: [1](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-coco/.cm/meta.json) [2](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-pets/.cm/meta.json) [3](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-inception-v2-pets/.cm/meta.json)
 
-In your configure file you should replace some strings to allow ck install it automatically: input_path and label_map_path. Please, look for examples below.
+It contains 3 necessary variables: 
+* $PIPELINE_NAME - name of your config file(stored at ck-tensorflow/script/tensorflowapi-install-model/configs)
+* $MODEL_NAME - displayed at env and in logs
+* $DATASET_NAME - one of three: 'voc','pets','coco'. Also dataset should be mentioned in deps.
 
-For each model with one of 3 datasets in ck there are their own installation scripts in the following packages:
+Installation script is located at `ck-tensorflow/script/tensorflowapi-install-model/` so you need to add to your meta-file the following:
 
-* [Pets package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-pets) - tensorflowapimodel-faster-rcnn-resnet101-pets - 4aeaae6fba48cd8c
-* [VOC package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-voc) - tensorflowapimodel-faster-rcnn-resnet101-voc - 1dc07ee0f4742028
-* [COCO package and examples](https://github.com/ctuning/ck-tensorflow/tree/master/package/tensorflowapimodel-faster-rcnn-resnet101-coco) - tensorflowapimodel-faster-rcnn-resnet101-coco - 184e4abca6a3589e
+```
+"use_scripts_from_another_entry": {
+  "module_uoa":"script",
+  "data_uoa": "c412930408fb8271"
+}
+```
 
-So you need to place your edited config file named: {PIPELINE_NAME}.template in according package folder from the list above, and setup your .cm/meta.json file properly: it must have use_scripts_from another entry and correct install_env keys. Follow examples: [1](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-coco/.cm/meta.json) [2](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-mobilenet-v1-pets/.cm/meta.json) [3](https://github.com/ctuning/ck-tensorflow/blob/master/package/tensorflowapimodel-ssd-inception-v2-pets/.cm/meta.json)
+In your configure file you should replace some strings to allow ck install it automatically: input_path and label_map_path. Please, look for examples in `ck-tensorflow/script/tensorflowapi-install-model/configs`. Then put your configuration file in the folder above and rename it to `$PIPELINE_NAME.template`.
+
+
