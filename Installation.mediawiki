@@ -43,7 +43,7 @@ If you want to use the GPU and pip, please install CUDA toolkit >= v8.0 and cuDN
 
 == Preparing CK-TensorFlow repo (any OS) ==
 
-You can install CK-TensorFlow repository as following:
+You can install CK-TensorFlow repository as follows:
 <pre>
 $ ck pull repo:ck-tensorflow
 </pre>
@@ -95,7 +95,7 @@ to crowdsource deep learning optimization!
 
 == Preparing TensorFlow via CK for constrained devices (Raspberry Pi, odroid) ==
 
-You can install tensorflow for devices with constrained resources using Makefile via CK as following (particularly if GCC fails with a memory corruption error):
+You can install tensorflow for devices with constrained resources using Makefile via CK as follows (particularly if GCC fails with a memory corruption error):
 
 <pre>
 $ ck install package:lib-tensorflow-cpu-make --env.OPTFLAGS="-O2"
@@ -107,7 +107,7 @@ or
 $ ck install package:lib-tensorflow-cpu-make --env.OPTFLAGS="-O1"
 </pre>
 
-You can then compile and run C++ classification example as following:
+You can then compile and run C++ classification example as follows:
 <pre>
 $ ck compile program:tensorflow-classification-cpu
 $ ck run program:tensorflow-classification-cpu
