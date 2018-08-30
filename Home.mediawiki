@@ -16,7 +16,7 @@ for more details).
 * Introduction
 ** Collective knowledge for customizable builds: [http://cKnowledge.org project page], [http://github.com/ctuning/ck GitHub sources], [https://github.com/ctuning/ck/wiki/Portable-workflows  documentation]
 ** Collaborative optimization concepts: [http://arxiv.org/abs/1506.06256 CPC'15], [http://schedule.armtechcon.com/session/know-your-workloads-design-more-efficient-systems ARM TechCon'16 talk], [https://github.com/ctuning/ck/wiki/Demo-ARM-TechCon'16 ARM TechCon'16 demo], [http://tinyurl.com/zyupd5v DATE'16].
-** Other DNN engines with JSON API for customized builds via CK: [https://github.com/ctuning/ck-caffe2 CK-‘affe2], [https://play.google.com/store/apps/details?id=openscience.crowdsource.video.experiments Android app for DNN crowd-benchmarking and crowd-tuning]
+** Other DNN engines with JSON API for customized builds via CK: [https://github.com/ctuning/ck-caffe2 CK-‘affe2], [http://cKnowledge.org/android-apps.html Android app for DNN crowd-benchmarking and crowd-tuning]
 ** [https://github.com/ctuning/ck-wa CK-powered ARM workload automation]
 
 * '''[[Installation|Customized TensorFlow builds via CK for Linux,Windows and Android]]'''

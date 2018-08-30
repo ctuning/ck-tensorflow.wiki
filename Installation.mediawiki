@@ -90,7 +90,7 @@ Note, that you can build and run TensorFlow on older Android 4.2+ devices -
 just substitute "android21-arm-v7a" with "android19-arm-v7a" above.
 
 Above method is used to prepare [https://github.com/ctuning/ck-crowd-scenarios CK-based crowd-scenarios]
-for our [https://play.google.com/store/apps/details?id=openscience.crowdsource.video.experiments Android app] 
+for our [http://cKnowledge.org/android-apps.html Android app] 
 to crowdsource deep learning optimization!
 
 == Preparing TensorFlow via CK for constrained devices (Raspberry Pi, odroid) ==
